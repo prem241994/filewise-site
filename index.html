@@ -37,6 +37,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
   </svg>
 
   <header class="top-bar">
@@ -77,7 +78,7 @@
         <div class="hero__visual">
           <!-- The app in a Mac-style window, with small cards showing key moments. -->
           <div class="window">
-            <img src="assets/screenshot-home-light.png" width="1600" height="1050"
+            <img src="assets/screenshot-home.jpg" width="2000" height="1033"
                  alt="The Filewise Home page: a ring chart of the folder's size by file type, the disk's free space, and cards for Images, Videos, and other file types.">
           </div>
           <div class="chip chip--search" aria-hidden="true">
@@ -103,7 +104,7 @@
       </div>
     </section>
 
-    <!-- 2 + 3. The three benefits, each beside a picture of the app. -->
+    <!-- 2 + 3. The benefits, each beside a picture of the app. -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <p class="kicker">Why Filewise</p>
@@ -124,13 +125,28 @@
             </ul>
           </div>
           <div class="feature__visual window">
-            <img src="assets/screenshot-search-light.png" width="1600" height="1050"
-                 alt="Search results for “pdfs”, listing the matching PDF files with their folders, sizes, and dates."
+            <img src="assets/screenshot-search.jpg" width="2000" height="1033"
+                 alt="Search results for “pdfs from last week”: four PDFs from the past week, two of them marked as duplicates."
                  loading="lazy">
           </div>
         </article>
 
         <article class="feature feature--reverse">
+          <div class="feature__text">
+            <span class="feature__badge"><svg class="icon"><use href="#i-text"/></svg></span>
+            <h3>Find screenshots by what they say</h3>
+            <p>That invoice, boarding pass, or Wi-Fi password you screenshotted weeks ago? Search for a
+              word in it. Filewise reads the text in your screenshots on your Mac, and shows it beside
+              the picture.</p>
+          </div>
+          <div class="feature__visual window">
+            <img src="assets/screenshot-text.jpg" width="2000" height="1033"
+                 alt="Searching “invoice” finds a screenshot of a coffee invoice. The details panel shows the text read from it: the shop name, invoice number, items, and prices."
+                 loading="lazy">
+          </div>
+        </article>
+
+        <article class="feature">
           <div class="feature__text">
             <span class="feature__badge"><svg class="icon"><use href="#i-sparkle"/></svg></span>
             <h3>Clean up without fear</h3>
@@ -139,12 +155,26 @@
               clear reason. Nothing is deleted: files go to the Trash, and Undo brings them back.</p>
             <ul class="ticks">
               <li><svg class="icon"><use href="#i-copy"/></svg> Keep one copy of each duplicate in a click</li>
-              <li><svg class="icon"><use href="#i-undo"/></svg> Undo works even after you restart</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Every suggestion says why it's there</li>
             </ul>
           </div>
           <div class="feature__visual window">
-            <img src="assets/screenshot-duplicates-light.png" width="1600" height="1050"
-                 alt="The Duplicates page: two identical PDFs, with a details panel explaining that it is usually safe to keep one copy and move the extras to the Trash."
+            <img src="assets/screenshot-cleanup.jpg" width="2000" height="1033"
+                 alt="The Clean Up section of Home: duplicates, old downloads, and old screenshots under “Usually safe to clear”, and large files under “Your call”."
+                 loading="lazy">
+          </div>
+        </article>
+
+        <article class="feature feature--reverse">
+          <div class="feature__text">
+            <span class="feature__badge"><svg class="icon"><use href="#i-undo"/></svg></span>
+            <h3>Changed your mind? Undo.</h3>
+            <p>Every cleanup can be undone. Filewise keeps a record of what it moved, so one click puts
+              everything back where it was, even if you quit the app first.</p>
+          </div>
+          <div class="feature__visual window">
+            <img src="assets/screenshot-undo.jpg" width="2000" height="1033"
+                 alt="A banner reading “Moved 4 files (2.03 GB) to Trash. Undo is available.” with an Undo button."
                  loading="lazy">
           </div>
         </article>
