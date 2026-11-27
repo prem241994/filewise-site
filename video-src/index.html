@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filewise · motion video</title>
+<!--
+  The Filewise promo video, as one animated page (1920×1080).
+  Everything on screen is set by render(t) from the time t in seconds, so the same t
+  always gives the same picture. render.swift calls render(t) for every frame and
+  saves the frames; ffmpeg joins them into an MP4.
+  Open this file in a browser to watch it play live (it loops).
+-->
+<style>
+  html, body { margin: 0; background: #111; }
+  body { display: grid; place-items: center; min-height: 100vh; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f7f6ff;
+           font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; color: #17162b;
+           transform-origin: 0 0; }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity, filter; }
+  /* Soft colour glows (gradients, not blur filters: much faster to draw). */
+  .blob { position: absolute; left: 0; top: 0; border-radius: 50%; }
+
+  .text { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: 800;
+          letter-spacing: -0.035em; line-height: 1.08; }
+  .text .w { display: inline-block; margin: 0 0.12em; }
+  .text .a { background: linear-gradient(90deg, #5b4cf5, #a855f7); -webkit-background-clip: text;
+             background-clip: text; color: transparent; padding-bottom: 0.1em; }
+
+  #win { left: 370px; top: 380px; width: 1180px; height: 610px; border-radius: 16px; overflow: hidden;
+         background: #fff; transform-origin: 50% 60%;
+         box-shadow: 0 60px 120px -30px rgba(40,30,120,.45), 0 20px 40px -16px rgba(40,30,120,.25),
+                     0 0 0 1px rgba(23,22,43,.08); }
+  #win img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+  .card { border-radius: 18px; background: #fff;
+          box-shadow: 0 30px 60px -20px rgba(40,30,120,.40), 0 0 0 1px rgba(23,22,43,.07); }
+  .photo { width: 190px; height: 140px; border-radius: 16px; object-fit: cover; border: 5px solid #fff;
+           box-shadow: 0 24px 50px -18px rgba(40,30,120,.45); }
+  .doc { width: 150px; height: 178px; border-radius: 16px; background: #fff; box-sizing: border-box;
+         padding: 18px 14px; box-shadow: 0 24px 50px -18px rgba(40,30,120,.45), 0 0 0 1px rgba(23,22,43,.06); }
+  .doc .lines { height: 70px; background: repeating-linear-gradient(#e7e6f0 0 7px, transparent 7px 18px); border-radius: 3px; }
+  .doc .ext { display: inline-block; margin-top: 16px; padding: 4px 10px; border-radius: 8px; color: #fff;
+              font: 700 17px -apple-system; letter-spacing: .02em; }
+  .doc .nm { display: block; margin-top: 8px; font: 600 14px -apple-system; color: #5c5b70;
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #search { width: 860px; height: 96px; border-radius: 48px; background: #fff; display: flex; align-items: center;
+            box-sizing: border-box; padding: 0 36px; gap: 22px; font: 500 40px -apple-system; color: #17162b;
+            box-shadow: 0 40px 80px -24px rgba(40,30,120,.45), 0 0 0 1px rgba(23,22,43,.07); }
+  #search svg { width: 40px; height: 40px; flex: none; stroke: #8a89a0; }
+  #caret { display: inline-block; width: 3px; height: 46px; background: #5b4cf5; margin-left: 3px; vertical-align: -8px; }
+
+  .crop { background-repeat: no-repeat; border-radius: 18px; overflow: hidden;
+          box-shadow: 0 50px 100px -28px rgba(40,30,120,.5), 0 0 0 1px rgba(23,22,43,.08); }
+  #mark { position: absolute; border-radius: 8px; background: rgba(91,76,245,.22); box-shadow: inset 0 0 0 2px rgba(91,76,245,.55); }
+
+  #trash { width: 150px; height: 150px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+           box-shadow: 0 30px 60px -20px rgba(40,30,120,.45), 0 0 0 1px rgba(23,22,43,.06); }
+  #trash svg { width: 66px; height: 66px; stroke: #5b4cf5; }
+
+  #banner { width: 1040px; height: 78px; border-radius: 18px; background: #eaf0fd; display: flex; align-items: center;
+            box-sizing: border-box; padding: 0 16px 0 26px; gap: 16px; font: 500 26px -apple-system; color: #17162b;
+            box-shadow: 0 40px 80px -24px rgba(40,30,120,.45), 0 0 0 1px rgba(59,110,246,.25); }
+  #banner .i { width: 30px; height: 30px; border-radius: 50%; background: #3b82f6; color: #fff; flex: none;
+               display: grid; place-items: center; font: 700 19px -apple-system; }
+  #banner .msg { flex: 1; }
+  #undo { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 12px; background: #fff;
+          font: 600 24px -apple-system; box-shadow: 0 2px 6px rgba(40,30,120,.15); }
+  #undo svg { width: 24px; height: 24px; stroke: #17162b; }
+
+  .pill { height: 76px; border-radius: 38px; background: #fff; display: flex; align-items: center; gap: 14px;
+          padding: 0 32px 0 24px; font: 650 30px -apple-system; white-space: nowrap;
+          box-shadow: 0 30px 60px -20px rgba(40,30,120,.40), 0 0 0 1px rgba(23,22,43,.06); }
+  .pill svg { width: 30px; height: 30px; stroke: #5b4cf5; }
+
+  .icon { width: 220px; height: 220px; filter: drop-shadow(0 30px 40px rgba(40,30,120,.35)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:1300px;height:1300px;margin:-150px 0 0 -150px;background:radial-gradient(closest-side,rgba(91,76,245,.20),rgba(91,76,245,0) )"></div>
+  <div class="blob" id="b2" style="width:1200px;height:1200px;margin:-150px 0 0 -150px;background:radial-gradient(closest-side,rgba(247,120,47,.13),rgba(247,120,47,0) )"></div>
+  <div class="blob" id="b3" style="width:1100px;height:1100px;margin:-150px 0 0 -150px;background:radial-gradient(closest-side,rgba(168,85,247,.14),rgba(168,85,247,0) )"></div>
+
+  <div class="abs" id="win">
+    <img data-screen="home" src="assets/06-home.png" alt="">
+    <img data-screen="search" src="assets/02-search.png" alt="">
+    <img data-screen="text" src="assets/01-text.png" alt="">
+    <img data-screen="clean" src="assets/03-cleanup.png" alt="">
+    <img data-screen="undo" src="assets/05-undo.png" alt="">
+  </div>
+
+  <div id="tiles"></div>
+
+  <div class="abs" id="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <span><span id="typed"></span><span id="caret"></span></span>
+  </div>
+
+  <div class="abs crop" id="textCrop"><div id="mark"></div></div>
+  <div class="abs crop" id="cleanCrop"></div>
+
+  <div class="abs" id="trash">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+  </div>
+  <div id="flyers"></div>
+
+  <div class="abs" id="banner">
+    <span class="i">i</span>
+    <span class="msg">Moved 4 files (2.03 GB) to Trash. Undo is available.</span>
+    <span id="undo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</span>
+  </div>
+  <div class="abs" id="cursor" style="width:44px;height:44px"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#17162b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+
+  <div id="pills"></div>
+
+  <img class="abs icon" id="introIcon" src="assets/icon.png" alt="">
+  <img class="abs icon" id="endIcon" src="assets/icon.png" alt="">
+  <div id="texts"></div>
+</div>
+
+<script>
+const DURATION = 28.5;
+
+// ---------- Easing helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const out = x => 1 - Math.pow(1 - clamp(x), 3);
+const spring = x => (x = clamp(x), x === 1 ? 1 : 1 - Math.exp(-7 * x) * Math.cos(11 * x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = id => document.getElementById(id);
+function place(el, cx, cy, s = 1, r = 0, o = 1, blur = 0) {
+  // Positions an element by its centre.
+  const w = el.offsetWidth, h = el.offsetHeight;
+  el.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${r}deg) scale(${s})`;
+  el.style.opacity = clamp(o);
+  el.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+}
+
+// ---------- Text blocks: words appear from a blur, one after another ----------
+const TEXTS = [
+  { a: 0.8, b: 2.3, lines: ['Filewise'], cy: 650, size: 100 },
+  { a: 2.7, b: 5.3, lines: ['Your files,', '*everywhere.*'] },
+  { a: 5.5, b: 8.8, lines: ['Just *ask.*'] },
+  { a: 9.0, b: 12.6, lines: ['Even the words', '*in your screenshots.*'] },
+  { a: 12.8, b: 16.0, lines: ['Clutter, *sorted.*'] },
+  { a: 16.2, b: 18.6, lines: ['Moved to *Trash.*'] },
+  { a: 18.8, b: 21.0, lines: ['Still *yours.*'] },
+  { a: 21.2, b: 23.6, lines: ['Nothing leaves', '*your Mac.*'] },
+  { a: 24.7, b: 99, lines: ['Filewise'], cy: 615, size: 112 },
+  { a: 25.3, b: 99, lines: ['Find any file. *Clear the clutter.*'], cy: 735, size: 48, weight: 700 },
+  { a: 26.0, b: 99, lines: ['$5.99 once · Coming soon to the Mac App Store'], cy: 812, size: 28, weight: 500,
+    color: '#5c5b70', stagger: 0.035 },
+];
+for (const block of TEXTS) {
+  const size = block.size ?? 80, el = document.createElement('div');
+  el.className = 'text';
+  el.style.fontSize = size + 'px';
+  el.style.fontWeight = block.weight ?? 800;
+  if (block.color) el.style.color = block.color;
+  const cy = block.cy ?? (block.lines.length > 1 ? 250 : 262);
+  el.style.top = (cy - block.lines.length * size * 1.08 / 2) + 'px';
+  let accent = false;
+  block.words = [];
+  for (const line of block.lines) {
+    const row = document.createElement('div');
+    for (let word of line.split(' ')) {
+      if (word.startsWith('*')) { accent = true; word = word.slice(1); }
+      const ends = word.endsWith('*');
+      if (ends) word = word.slice(0, -1);
+      const span = document.createElement('span');
+      span.className = 'w' + (accent ? ' a' : '');
+      span.textContent = word;
+      row.appendChild(span);
+      block.words.push(span);
+      if (ends) accent = false;
+    }
+    el.appendChild(row);
+  }
+  $('texts').appendChild(el);
+}
+function renderTexts(t) {
+  for (const block of TEXTS) {
+    const stagger = block.stagger ?? 0.07;
+    block.words.forEach((span, i) => {
+      const p = out(seg(t, block.a + i * stagger, block.a + i * stagger + 0.55));
+      const q = ease(seg(t, block.b - 0.4 + i * 0.02, block.b + i * 0.02));
+      span.style.opacity = p * (1 - q);
+      span.style.filter = `blur(${(1 - p) * 16 + q * 14}px)`;
+      span.style.transform = `translateY(${(1 - p) * 22 - q * 14}px)`;
+    });
+  }
+}
+
+// ---------- Scene 1: files scattered around the window ----------
+const TILES = [
+  { img: 'IMG_2041.jpg', x: 215, y: 520, r: -8 },
+  { ext: 'PDF', c: '#ef4444', nm: 'Q3 Report.pdf', x: 250, y: 815, r: 6 },
+  { ext: 'ZIP', c: '#a16207', nm: 'Brand kit.zip', x: 330, y: 270, r: -5 },
+  { img: 'shot-invoice.png', x: 1660, y: 300, r: 7 },
+  { img: 'IMG_2046.jpg', x: 1705, y: 600, r: -6 },
+  { ext: 'DMG', c: '#6b7280', nm: 'PhotoEditor-3.1.dmg', x: 1600, y: 880, r: 4 },
+  { img: 'IMG_2043.jpg', x: 1420, y: 175, r: -3 },
+  { ext: 'MP3', c: '#f97316', nm: 'Podcast episode 12.mp3', x: 560, y: 150, r: 5 },
+  { ext: 'PDF', c: '#ef4444', nm: 'Lease agreement.pdf', x: 640, y: 985, r: -5 },
+  { ext: 'MOV', c: '#3b82f6', nm: 'Goa trip.mov', x: 1280, y: 990, r: 5 },
+  { img: 'IMG_2048.jpg', x: 120, y: 120, r: 4 },
+];
+function makeFile(spec) {
+  let el;
+  if (spec.img) {
+    el = document.createElement('img');
+    el.className = 'abs photo';
+    el.src = 'assets/' + spec.img;
+  } else {
+    el = document.createElement('div');
+    el.className = 'abs doc';
+    el.innerHTML = `<div class="lines"></div><span class="ext" style="background:${spec.c}">${spec.ext}</span><span class="nm">${spec.nm}</span>`;
+  }
+  return el;
+}
+TILES.forEach(s => { s.el = makeFile(s); $('tiles').appendChild(s.el); });
+function renderTiles(t) {
+  TILES.forEach((s, i) => {
+    const d = (i % 6) * 0.09;
+    const p = spring(seg(t, 2.9 + d, 3.7 + d));
+    const q = ease(seg(t, 4.85 + d * 0.5, 5.45 + d * 0.5));   // pulled into the window
+    const x = lerp(s.x, 960, q), y = lerp(s.y + Math.sin(t * 0.9 + i) * 9, 690, q);
+    place(s.el, x, y, Math.max(0, p) * (1 - q * 0.85), s.r * (1 - q), clamp(p * 1.4) * (1 - seg(t, 5.2 + d * 0.5, 5.45 + d * 0.5)));
+  });
+}
+
+// ---------- Scenes 5 and 6: old downloads fly into the Trash, then back ----------
+const FLY = [
+  { ext: 'DMG', c: '#6b7280', nm: 'PhotoEditor-3.1.dmg' },
+  { ext: 'PKG', c: '#8b5cf6', nm: 'VideoConverter-Setup.pkg' },
+  { ext: 'MP4', c: '#3b82f6', nm: 'Conference talk.mp4' },
+  { ext: 'ZIP', c: '#a16207', nm: 'Project assets.zip' },
+];
+FLY.forEach(s => { s.el = makeFile(s); $('flyers').appendChild(s.el); });
+const TRASH = { x: 1700, y: 700 };
+const arrive = i => 16.95 + i * 0.13 + 0.55;
+function renderFlyers(t) {
+  FLY.forEach((s, i) => {
+    const sx = 765 + i * 130, sy = 640, rot = (i - 1.5) * 5;
+    let x = 960, y = 700, sc = 0, o = 0, r = 0;
+    if (t < 19.2) {
+      const a = out(seg(t, 16.4 + i * 0.05, 16.9 + i * 0.05));          // out of the window
+      const b = ease(seg(t, 16.95 + i * 0.13, arrive(i)));              // into the Trash
+      x = lerp(lerp(960, sx, a), TRASH.x, b);
+      y = lerp(lerp(700, sy, a), TRASH.y, b) - Math.sin(Math.PI * b) * 230;
+      sc = lerp(a, 0.25, b); o = a * (1 - seg(b, 0.85, 1)); r = rot * a + 25 * b;
+    } else {
+      const a = ease(seg(t, 19.3 + i * 0.1, 19.9 + i * 0.1));          // back out of the Trash
+      const b = ease(seg(t, 20.0 + i * 0.05, 20.45 + i * 0.05));       // and into the window
+      x = lerp(lerp(TRASH.x, sx, a), 960, b);
+      y = lerp(lerp(TRASH.y, sy, a), 700, b) - Math.sin(Math.PI * a) * 230;
+      sc = lerp(lerp(0.25, 1, a), 0, b); o = clamp(a * 4) * (1 - seg(b, 0.7, 1)); r = lerp(25, rot, a);
+    }
+    place(s.el, x, y, sc, r, o);
+  });
+  let bump = 0;
+  FLY.forEach((_, i) => { const x = seg(t, arrive(i), arrive(i) + 0.28); if (x > 0 && x < 1) bump += Math.sin(Math.PI * x) * 0.12; });
+  const p = spring(seg(t, 16.3, 16.9)), q = ease(seg(t, 20.3, 20.7));
+  place($('trash'), TRASH.x, TRASH.y, Math.max(0, p) * (1 + bump) * (1 - q * 0.3), 0, clamp(p * 2) * (1 - q));
+}
+
+// ---------- The three privacy pills ----------
+const PILLS = ['No account', 'No tracking', 'Works offline'].map(label => {
+  const el = document.createElement('div');
+  el.className = 'abs pill';
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>${label}`;
+  $('pills').appendChild(el);
+  return el;
+});
+
+// ---------- Crops of the real screenshots (2880×1488 pixels) ----------
+function setCrop(el, src, x, y, w, h, scale) {
+  el.style.backgroundImage = `url(${src})`;
+  el.style.backgroundSize = `${2880 * scale}px ${1488 * scale}px`;
+  el.style.backgroundPosition = `${-x * scale}px ${-y * scale}px`;
+  el.style.width = w * scale + 'px';
+  el.style.height = h * scale + 'px';
+  el.style.transformOrigin = '0 0';
+}
+const TEXT_CROP = { x: 2330, y: 860, w: 535, h: 340, s: 1.25 };
+const CLEAN_CROP = { x: 505, y: 1035, w: 2290, h: 390, s: 0.57 };
+setCrop($('textCrop'), 'assets/01-text.png', TEXT_CROP.x, TEXT_CROP.y, TEXT_CROP.w, TEXT_CROP.h, TEXT_CROP.s);
+setCrop($('cleanCrop'), 'assets/03-cleanup.png', CLEAN_CROP.x, CLEAN_CROP.y, CLEAN_CROP.w, CLEAN_CROP.h, CLEAN_CROP.s);
+// The "INVOICE #4821" line inside the text crop, in screenshot pixels relative to the crop.
+const MARK = { x: 30, y: 117, w: 150, h: 30 };
+
+// ---------- The window and the screen inside it ----------
+const SCREENS = [[0, 'home'], [7.5, 'search'], [9.0, 'text'], [12.8, 'clean'], [17.4, 'undo'], [19.6, 'home']];
+const screenEls = Object.fromEntries([...document.querySelectorAll('[data-screen]')].map(e => [e.dataset.screen, e]));
+const WIN = { left: 370, top: 380, w: 1180, h: 610 }, K = WIN.w / 2880;
+function windowShift(t) { return -250 * (ease(seg(t, 9.3, 10.0)) - ease(seg(t, 12.4, 13.0))); }
+
+function renderWindow(t) {
+  let i = 0;
+  while (i + 1 < SCREENS.length && SCREENS[i + 1][0] <= t) i++;
+  for (const e of Object.values(screenEls)) { e.style.opacity = 0; e.style.zIndex = 0; }
+  if (i > 0) { const prev = screenEls[SCREENS[i - 1][1]]; prev.style.opacity = 1; prev.style.zIndex = 1; }
+  const cur = screenEls[SCREENS[i][1]];
+  cur.style.zIndex = 2;
+  cur.style.opacity = i === 0 ? 1 : ease(seg(t, SCREENS[i][0], SCREENS[i][0] + 0.45));
+
+  const rise = out(seg(t, 2.2, 3.5));
+  const dim = ease(seg(t, 21.0, 21.5)), exit = ease(seg(t, 23.4, 24.0));
+  const dy = (1 - rise) * 640 + Math.sin(t * 0.7) * 4 + exit * 120;
+  const rotX = (1 - rise) * 26 + 2.5, rotY = Math.sin(t * 0.45) * 2.2;
+  const win = $('win');
+  win.style.transform = `translate(${windowShift(t)}px, ${dy}px) perspective(2400px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${1 - 0.06 * dim})`;
+  win.style.opacity = seg(t, 2.2, 2.6) * (1 - 0.68 * dim) * (1 - exit);
+  win.style.filter = dim > 0.01 ? `blur(${5 * dim}px)` : 'none';
+}
+
+// ---------- Everything else, scene by scene ----------
+function renderScenes(t) {
+  // Intro: the icon springs in, then floats away as the window rises.
+  {
+    const p = spring(seg(t, 0.2, 1.0)), q = ease(seg(t, 2.0, 2.6));
+    place($('introIcon'), 960, 440 - q * 80, Math.max(0, p) * (1 - q * 0.2), 0, clamp(p * 2) * (1 - q), q * 12);
+  }
+  // Search: a big search field pops up, types, then shrinks into the window's search field.
+  {
+    const p = spring(seg(t, 5.6, 6.1)), q = ease(seg(t, 7.6, 8.2));
+    const query = 'pdfs from last week', n = Math.round(seg(t, 6.05, 7.3) * query.length);
+    $('typed').textContent = query.slice(0, n);
+    const typing = t > 6.0 && t < 7.4;
+    $('caret').style.opacity = typing || Math.floor(t * 2.2) % 2 === 0 ? 1 : 0;
+    place($('search'), lerp(960, 939, q), lerp(600, 401, q), Math.max(0, p) * lerp(1, 0.38, q), 0,
+          clamp(p * 2) * (1 - seg(t, 7.9, 8.2)));
+  }
+  // Screenshot text: the text panel lifts out of the window, and the invoice number is marked.
+  {
+    const c = TEXT_CROP, p = spring(seg(t, 9.8, 10.5)), q = ease(seg(t, 12.2, 12.6));
+    const x0 = WIN.left + windowShift(t) + c.x * K, y0 = WIN.top + c.y * K, s0 = K / c.s;
+    const x = lerp(x0, 1185, p), y = lerp(y0, 420, p), s = lerp(s0, 1, p) * (1 - q * 0.05);
+    const el = $('textCrop');
+    el.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    el.style.opacity = clamp(seg(t, 9.75, 9.95)) * (1 - q);
+    const m = $('mark'), hw = ease(seg(t, 10.7, 11.2));
+    m.style.left = MARK.x * c.s + 'px'; m.style.top = MARK.y * c.s + 'px';
+    m.style.height = MARK.h * c.s + 'px'; m.style.width = MARK.w * c.s * hw + 'px';
+    m.style.opacity = hw > 0 ? 1 : 0;
+  }
+  // Clean Up: the cleanup cards lift out of the window.
+  {
+    const c = CLEAN_CROP, p = spring(seg(t, 13.4, 14.1)), q = ease(seg(t, 15.8, 16.3));
+    const x0 = WIN.left + c.x * K, y0 = WIN.top + c.y * K, s0 = K / c.s;
+    const x = lerp(x0, 960 - c.w * c.s / 2, p), y = lerp(y0, 700, p), s = lerp(s0, 1, p);
+    const el = $('cleanCrop');
+    el.style.transform = `translate(${x}px, ${y - q * 30}px) scale(${s})`;
+    el.style.opacity = clamp(seg(t, 13.35, 13.55)) * (1 - q);
+  }
+  // Undo banner, the pointer, and the click.
+  {
+    const p = spring(seg(t, 17.8, 18.35)), q = ease(seg(t, 19.8, 20.2));
+    place($('banner'), 960, 430 - q * 20, Math.max(0, p) * lerp(0.92, 1, clamp(p)), 0, clamp(p * 2) * (1 - q));
+    const press = seg(t, 19.0, 19.28);
+    $('undo').style.transform = `scale(${1 - Math.sin(Math.PI * press) * 0.1})`;
+    $('undo').style.background = press > 0 && press < 1 ? '#dfe3ff' : '#fff';
+    const m = ease(seg(t, 18.4, 18.95));
+    const cx = lerp(1460, 1392, m), cy = lerp(760, 442, m);
+    place($('cursor'), cx + 10, cy + 12, 1 - Math.sin(Math.PI * press) * 0.15, 0,
+          seg(t, 18.35, 18.5) * (1 - seg(t, 19.5, 19.8)));
+  }
+  // Privacy pills.
+  PILLS.forEach((el, i) => {
+    const p = spring(seg(t, 21.5 + i * 0.15, 22.1 + i * 0.15)), q = ease(seg(t, 23.3, 23.7));
+    place(el, 960 + (i - 1) * 330, 680 + q * 20, Math.max(0, p), 0, clamp(p * 2) * (1 - q));
+  });
+  // End card: the icon drops in.
+  {
+    const p = spring(seg(t, 24.0, 24.9));
+    place($('endIcon'), 960, lerp(-200, 405, p), 1, 0, clamp(seg(t, 24.0, 24.2)));
+  }
+}
+
+function renderBackground(t) {
+  $('b1').style.transform = `translate(${-200 + Math.sin(t * 0.3) * 90}px, ${-300 + Math.cos(t * 0.22) * 60}px)`;
+  $('b2').style.transform = `translate(${1250 + Math.cos(t * 0.25) * 80}px, ${450 + Math.sin(t * 0.3) * 70}px)`;
+  $('b3').style.transform = `translate(${1300 + Math.sin(t * 0.2) * 60}px, ${-350 + Math.cos(t * 0.27) * 50}px)`;
+}
+
+window.render = t => {
+  renderBackground(t); renderWindow(t); renderTiles(t); renderFlyers(t); renderScenes(t); renderTexts(t);
+};
+
+// Ready once every picture is decoded, so no frame is captured half-loaded.
+window.__ready = false;
+Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => {
+  window.__ready = true;
+  render(0);
+});
+
+// Live preview: plays in a loop, scaled to fit the browser window. Add ?t=12.5 to freeze on a moment.
+if (!location.search.includes('render')) {
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`;
+    $('stage').style.marginRight = `${1920 * (s - 1)}px`; $('stage').style.marginBottom = `${1080 * (s - 1)}px`; };
+  addEventListener('resize', fit); fit();
+  const frozen = new URLSearchParams(location.search).get('t');
+  const start = performance.now();
+  const tick = () => { if (window.__ready) render(frozen ? +frozen : ((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
