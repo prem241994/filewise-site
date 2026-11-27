@@ -1,7 +1,7 @@
 /* Filewise website styles.
    Mobile first: base styles are for phones, and min-width media queries add
    the wider layouts. Colors follow the app icon (indigo with an orange owl).
-   Light and dark mode follow the visitor's system setting. No web fonts or
+   The site is light only, to match the light app screenshots. No web fonts or
    other outside files are loaded, so the page makes no third-party requests. */
 
 :root {
@@ -20,21 +20,6 @@
   --shadow: 0 24px 60px -18px rgba(40, 30, 120, 0.35), 0 8px 20px -8px rgba(40, 30, 120, 0.18);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --indigo: #8b80ff;
-    --indigo-strong: #a49bff;
-    --text: #f2f1fa;
-    --text-muted: #a9a8bd;
-    --bg: #0f0e18;
-    --bg-tinted: #17152b;
-    --card: #1b1930;
-    --border: rgba(255, 255, 255, 0.1);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
-  }
 }
 
 /* ---------- Base ---------- */
