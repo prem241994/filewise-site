@@ -25,122 +25,183 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Line icons used across the page, drawn once and reused with <use>. -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M14 10.2a10 10 0 0 1 5 2.7M2 9.3a15 15 0 0 1 4.2-2.6M12 5a15 15 0 0 1 10 4.3"/><circle cx="12" cy="20" r="1"/></symbol>
+    <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 13-6.2M3 3l18 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  </svg>
+
   <header class="top-bar">
     <div class="container top-bar__inner">
       <a class="brand" href="#top" aria-label="Filewise home">
         <img src="assets/icon.png" alt="" width="32" height="32">
         <span>Filewise</span>
       </a>
+      <nav class="top-bar__nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
       <a class="button button--small" href="#waitlist">Join the waitlist</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. Hero: headline, subheadline, call to action. -->
+    <!-- 1. Hero: headline, subheadline, call to action, and the app. -->
     <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <img class="hero__icon" src="assets/icon.png" alt="The Filewise owl icon" width="112" height="112">
-        <p class="eyebrow">Coming soon to the Mac App Store</p>
-        <h1>Find any file.<br>Clear the clutter.</h1>
-        <p class="lead">
-          Filewise finds files when you describe them in plain English, even by the words
-          inside your screenshots, and safely cleans up duplicates and old downloads.
-          Everything goes to the Trash, with Undo.
-        </p>
-        <a class="button" href="#waitlist">Notify me at launch</a>
-        <p class="fine-print">macOS 14 or later · Works offline · No account</p>
+        <div class="hero__copy">
+          <p class="eyebrow"><img src="assets/icon.png" alt="" width="20" height="20"> Coming soon to the Mac App Store</p>
+          <h1>Find any file.<br><span class="gradient-text">Clear the clutter.</span></h1>
+          <p class="lead">
+            Filewise finds files when you describe them in plain English, even by the words
+            inside your screenshots, and safely cleans up duplicates and old downloads.
+            Everything goes to the Trash, with Undo.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--large" href="#waitlist">Notify me at launch</a>
+            <a class="button button--ghost button--large" href="#features">See how it works</a>
+          </div>
+          <p class="fine-print">macOS 14 or later · $5.99 once · 7-day free trial</p>
+        </div>
+
+        <div class="hero__visual">
+          <!-- The app in a Mac-style window, with small cards showing key moments. -->
+          <div class="window">
+            <img src="assets/screenshot-home-light.png" width="1600" height="1050"
+                 alt="The Filewise Home page: a ring chart of the folder's size by file type, the disk's free space, and cards for Images, Videos, and other file types.">
+          </div>
+          <div class="chip chip--search" aria-hidden="true">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <span>pdfs from last week</span>
+          </div>
+          <div class="chip chip--undo" aria-hidden="true">
+            <svg class="icon icon--accent"><use href="#i-trash"/></svg>
+            <span>Moved 12 files to Trash</span>
+            <strong><svg class="icon"><use href="#i-undo"/></svg> Undo</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Three benefits. -->
-    <section class="section" aria-labelledby="benefits-title">
+    <!-- Trust strip: the promises, at a glance. -->
+    <section class="trust" aria-label="Promises">
+      <div class="container trust__inner">
+        <p><svg class="icon"><use href="#i-offline"/></svg> Works offline</p>
+        <p><svg class="icon"><use href="#i-user-off"/></svg> No account</p>
+        <p><svg class="icon"><use href="#i-lock"/></svg> No data collected</p>
+        <p><svg class="icon"><use href="#i-undo"/></svg> Undo for everything</p>
+      </div>
+    </section>
+
+    <!-- 2 + 3. The three benefits, each beside a picture of the app. -->
+    <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
-        <h2 id="benefits-title" class="section__title">Why Filewise</h2>
-        <div class="benefits">
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">🔍</div>
+        <p class="kicker">Why Filewise</p>
+        <h2 id="features-title" class="section__title">Everything in its place, nothing lost</h2>
+
+        <article class="feature">
+          <div class="feature__text">
+            <span class="feature__badge"><svg class="icon"><use href="#i-search"/></svg></span>
             <h3>Search like you talk</h3>
-            <p>Type “pdfs from last week”, “large videos”, or a word you remember from a
-              screenshot. Filewise reads the text in your screenshots on your Mac, so you can
+            <p>Type what you remember, the way you'd say it. Filewise understands file types, dates,
+              sizes, and places, and it reads the text in your screenshots on your Mac, so you can
               find them by what they say.</p>
-          </article>
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">🧹</div>
+            <ul class="examples" aria-label="Example searches">
+              <li>pdfs from last week</li>
+              <li>large videos</li>
+              <li>screenshots in Downloads</li>
+              <li>invoice</li>
+            </ul>
+          </div>
+          <div class="feature__visual window">
+            <img src="assets/screenshot-search-light.png" width="1600" height="1050"
+                 alt="Search results for “pdfs”, listing the matching PDF files with their folders, sizes, and dates."
+                 loading="lazy">
+          </div>
+        </article>
+
+        <article class="feature feature--reverse">
+          <div class="feature__text">
+            <span class="feature__badge"><svg class="icon"><use href="#i-sparkle"/></svg></span>
             <h3>Clean up without fear</h3>
-            <p>See duplicates, old downloads, and old screenshots, sorted into “Usually safe to
-              clear” and “Your call”. Nothing is deleted: files go to the Trash, and Undo brings
-              them back.</p>
-          </article>
-          <article class="benefit">
-            <div class="benefit__icon" aria-hidden="true">🔒</div>
+            <p>See duplicates, old downloads, and old screenshots, sorted into
+              <strong>“Usually safe to clear”</strong> and <strong>“Your call”</strong>, each with a
+              clear reason. Nothing is deleted: files go to the Trash, and Undo brings them back.</p>
+            <ul class="ticks">
+              <li><svg class="icon"><use href="#i-copy"/></svg> Keep one copy of each duplicate in a click</li>
+              <li><svg class="icon"><use href="#i-undo"/></svg> Undo works even after you restart</li>
+            </ul>
+          </div>
+          <div class="feature__visual window">
+            <img src="assets/screenshot-duplicates-light.png" width="1600" height="1050"
+                 alt="The Duplicates page: two identical PDFs, with a details panel explaining that it is usually safe to keep one copy and move the extras to the Trash."
+                 loading="lazy">
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature__text">
+            <span class="feature__badge"><svg class="icon"><use href="#i-shield"/></svg></span>
             <h3>Private by design</h3>
-            <p>Filewise runs entirely on your Mac. No account, no internet connection needed,
-              and no data collected. Your files never leave your computer.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Demo. Light-mode app screenshots on every visit (sample folder); swap in a video later if you like. -->
-    <section class="section section--tinted" aria-labelledby="demo-title">
-      <div class="container">
-        <h2 id="demo-title" class="section__title">Your folder at a glance</h2>
-        <p class="section__intro">Home shows where your space goes, your files by type, and what
-          you could clean up, with a clear reason for every suggestion.</p>
-
-        <!-- TODO (optional): replace this picture with a short video, e.g.
-             <video src="assets/demo.mp4" autoplay muted loop playsinline poster="assets/screenshot-home-light.png"></video> -->
-        <picture class="shot shot--main">
-          <img src="assets/screenshot-home-light.png" width="1600" height="1050"
-               alt="The Filewise Home page: a ring chart of the folder's size by file type, the disk's free space, and cards for Images, Videos, and other file types."
-               loading="lazy">
-        </picture>
-
-        <div class="shots">
-          <figure>
-            <picture class="shot">
-              <img src="assets/screenshot-search-light.png" width="1600" height="1050"
-                   alt="Search results for “pdfs”, listing the matching PDF files with their folders, sizes, and dates."
-                   loading="lazy">
-            </picture>
-            <figcaption>Type what you’re looking for. Results appear as you type.</figcaption>
-          </figure>
-          <figure>
-            <picture class="shot">
-              <img src="assets/screenshot-duplicates-light.png" width="1600" height="1050"
-                   alt="The Duplicates page: two identical PDFs, with a details panel explaining that it is usually safe to keep one copy and move the extras to the Trash."
-                   loading="lazy">
-            </picture>
-            <figcaption>Every suggestion explains itself. Extra copies go to the Trash, with Undo.</figcaption>
-          </figure>
-        </div>
+            <p>Filewise runs entirely on your Mac. No account, no internet connection needed, and no
+              data collected. Your files, and the words in your screenshots, never leave your computer.</p>
+          </div>
+          <div class="feature__visual privacy-card" aria-hidden="true">
+            <div class="privacy-card__icon"><img src="assets/icon.png" alt="" width="88" height="88"></div>
+            <ul>
+              <li><svg class="icon"><use href="#i-check"/></svg> Runs on your Mac</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> No account or sign-in</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> No analytics or tracking</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> App Store privacy label: Data Not Collected</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- 4. Price, with the early-supporter offer. -->
-    <section class="section" aria-labelledby="price-title">
+    <section class="section section--tinted" id="pricing" aria-labelledby="price-title">
       <div class="container">
         <div class="price-card">
-          <h2 id="price-title">Less than a coffee. Yours to keep.</h2>
-          <p class="price"><span class="price__amount">$5.99</span> <span class="price__note">once</span></p>
-          <ul class="checklist">
-            <li>No subscription</li>
-            <li>7-day free trial, every feature included</li>
-            <li>Search, browsing, and Undo stay free even after the trial</li>
-          </ul>
+          <div class="price-card__main">
+            <p class="kicker">Pricing</p>
+            <h2 id="price-title">Less than a coffee.<br>Yours to keep.</h2>
+            <p class="price"><span class="price__amount">$5.99</span> <span class="price__note">one time</span></p>
+            <ul class="ticks">
+              <li><svg class="icon"><use href="#i-check"/></svg> No subscription</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> 7-day free trial, every feature included</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Search, browsing, and Undo stay free after the trial</li>
+            </ul>
+            <p class="fine-print">US price. The App Store shows the price in your currency.</p>
+          </div>
           <!-- TODO: confirm this offer before launch (it must match what you set in App Store Connect). -->
-          <p class="offer"><strong>Early supporter offer:</strong> people on the waitlist get the
-            launch-week price of <strong>$3.99</strong>.</p>
-          <p class="fine-print">US price. The App Store shows the price in your currency.</p>
+          <div class="price-card__offer">
+            <p class="offer__label">Early supporter offer</p>
+            <p class="offer__price"><span>$3.99</span> launch week</p>
+            <p>Join the waitlist and we’ll email you the moment Filewise launches, at the early
+              supporter price.</p>
+            <a class="button button--light" href="#waitlist">Join the waitlist</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 5. Waitlist form. Submission logic is in script.js. -->
-    <section class="section section--tinted" id="waitlist" aria-labelledby="waitlist-title">
+    <section class="cta" id="waitlist" aria-labelledby="waitlist-title">
       <div class="container container--narrow">
-        <h2 id="waitlist-title" class="section__title">Be the first to know</h2>
-        <p class="section__intro">Get one email when Filewise launches, with the early supporter price.</p>
+        <img class="cta__icon" src="assets/icon.png" alt="" width="72" height="72">
+        <h2 id="waitlist-title">Be the first to know</h2>
+        <p class="cta__intro">Get one email when Filewise launches, with the early supporter price.</p>
 
         <!-- `action` is used only if JavaScript is off; script.js normally sends the form.
              TODO: set the same address here as WAITLIST.endpoint in script.js. -->
@@ -149,7 +210,7 @@
           <div class="waitlist__row">
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
                    placeholder="you@example.com" required aria-describedby="email-error email-help">
-            <button class="button" type="submit">Notify me at launch</button>
+            <button class="button button--light" type="submit">Notify me at launch</button>
           </div>
           <!-- Hidden from people; bots that fill it in are ignored. -->
           <div class="hp" aria-hidden="true">
@@ -171,8 +232,9 @@
     </section>
 
     <!-- 6. FAQ. <details> works without JavaScript. -->
-    <section class="section" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
+        <p class="kicker">FAQ</p>
         <h2 id="faq-title" class="section__title">Questions</h2>
         <details>
           <summary>Does Filewise delete my files?</summary>
@@ -200,13 +262,17 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2026 Filewise</p>
+      <a class="brand brand--small" href="#top" aria-label="Filewise home">
+        <img src="assets/icon.png" alt="" width="24" height="24">
+        <span>Filewise</span>
+      </a>
       <nav aria-label="Footer">
         <a href="privacy.html">Privacy</a>
         <a href="support.html">Support</a>
         <!-- TODO: replace with your support email address (also in support.html and privacy.html). -->
         <a href="mailto:support@example.com">support@example.com</a>
       </nav>
+      <p>© 2026 Filewise</p>
     </div>
   </footer>
 
