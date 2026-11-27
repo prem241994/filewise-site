@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title and description: shown in search results and browser tabs. -->
+  <title>Filewise: find any file, clear the clutter on your Mac</title>
+  <meta name="description" content="Filewise is a Mac app that finds files when you describe them in plain English, even by the words inside your screenshots, and safely cleans up duplicates and old downloads. Works offline. No account. $5.99 once.">
+
+  <!-- Open Graph / social previews (WhatsApp, LinkedIn, X, iMessage…).
+       TODO: after deploying, replace https://YOUR-SITE-ADDRESS/ with the real address. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Filewise: find any file, clear the clutter">
+  <meta property="og:description" content="A Mac app that searches in plain English, even inside screenshots, and safely cleans up duplicates and old downloads. Works offline. $5.99 once.">
+  <meta property="og:image" content="https://YOUR-SITE-ADDRESS/assets/og-image.png">
+  <meta property="og:url" content="https://YOUR-SITE-ADDRESS/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="color-scheme" content="light dark">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top-bar">
+    <div class="container top-bar__inner">
+      <a class="brand" href="#top" aria-label="Filewise home">
+        <img src="assets/icon.png" alt="" width="32" height="32">
+        <span>Filewise</span>
+      </a>
+      <a class="button button--small" href="#waitlist">Join the waitlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero: headline, subheadline, call to action. -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <img class="hero__icon" src="assets/icon.png" alt="The Filewise owl icon" width="112" height="112">
+        <p class="eyebrow">Coming soon to the Mac App Store</p>
+        <h1>Find any file.<br>Clear the clutter.</h1>
+        <p class="lead">
+          Filewise finds files when you describe them in plain English, even by the words
+          inside your screenshots, and safely cleans up duplicates and old downloads.
+          Everything goes to the Trash, with Undo.
+        </p>
+        <a class="button" href="#waitlist">Notify me at launch</a>
+        <p class="fine-print">macOS 14 or later · Works offline · No account</p>
+      </div>
+    </section>
+
+    <!-- 2. Three benefits. -->
+    <section class="section" aria-labelledby="benefits-title">
+      <div class="container">
+        <h2 id="benefits-title" class="section__title">Why Filewise</h2>
+        <div class="benefits">
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">🔍</div>
+            <h3>Search like you talk</h3>
+            <p>Type “pdfs from last week”, “large videos”, or a word you remember from a
+              screenshot. Filewise reads the text in your screenshots on your Mac, so you can
+              find them by what they say.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">🧹</div>
+            <h3>Clean up without fear</h3>
+            <p>See duplicates, old downloads, and old screenshots, sorted into “Usually safe to
+              clear” and “Your call”. Nothing is deleted: files go to the Trash, and Undo brings
+              them back.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit__icon" aria-hidden="true">🔒</div>
+            <h3>Private by design</h3>
+            <p>Filewise runs entirely on your Mac. No account, no internet connection needed,
+              and no data collected. Your files never leave your computer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Demo. Real app screenshots (sample folder); swap in a video later if you like. -->
+    <section class="section section--tinted" aria-labelledby="demo-title">
+      <div class="container">
+        <h2 id="demo-title" class="section__title">Simple, and safe by default</h2>
+        <p class="section__intro">Select a file to see why it’s suggested and what’s usually safe.
+          “Select Extra Copies” keeps one copy of each duplicate and picks the rest.</p>
+
+        <!-- TODO (optional): replace this picture with a short video, e.g.
+             <video src="assets/demo.mp4" autoplay muted loop playsinline poster="assets/screenshot-duplicates-light.png"></video> -->
+        <picture class="shot shot--main">
+          <source srcset="assets/screenshot-duplicates-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/screenshot-duplicates-light.png" width="1600" height="1050"
+               alt="The Duplicates page in Filewise: two identical PDFs, with a details panel explaining that another file has identical contents and that it is usually safe to keep one copy and move the extras to the Trash."
+               loading="lazy">
+        </picture>
+
+        <div class="shots">
+          <figure>
+            <picture class="shot">
+              <source srcset="assets/screenshot-search-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/screenshot-search-light.png" width="1600" height="1050"
+                   alt="Search results for “pdfs”, listing the matching PDF files with their folders, sizes, and dates."
+                   loading="lazy">
+            </picture>
+            <figcaption>Type what you’re looking for. Results appear as you type.</figcaption>
+          </figure>
+          <figure>
+            <picture class="shot">
+              <source srcset="assets/screenshot-space-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/screenshot-space-light.png" width="1380" height="600"
+                   alt="A ring chart of a folder's size by type (videos, archives, documents, images, music) and a bar showing the disk's free space."
+                   loading="lazy">
+            </picture>
+            <figcaption>See where your space goes, at a glance.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Price, with the early-supporter offer. -->
+    <section class="section" aria-labelledby="price-title">
+      <div class="container">
+        <div class="price-card">
+          <h2 id="price-title">Less than a coffee. Yours to keep.</h2>
+          <p class="price"><span class="price__amount">$5.99</span> <span class="price__note">once</span></p>
+          <ul class="checklist">
+            <li>No subscription</li>
+            <li>7-day free trial, every feature included</li>
+            <li>Search, browsing, and Undo stay free even after the trial</li>
+          </ul>
+          <!-- TODO: confirm this offer before launch (it must match what you set in App Store Connect). -->
+          <p class="offer"><strong>Early supporter offer:</strong> people on the waitlist get the
+            launch-week price of <strong>$3.99</strong>.</p>
+          <p class="fine-print">US price. The App Store shows the price in your currency.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Waitlist form. Submission logic is in script.js. -->
+    <section class="section section--tinted" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="container container--narrow">
+        <h2 id="waitlist-title" class="section__title">Be the first to know</h2>
+        <p class="section__intro">Get one email when Filewise launches, with the early supporter price.</p>
+
+        <!-- `action` is used only if JavaScript is off; script.js normally sends the form.
+             TODO: set the same address here as WAITLIST.endpoint in script.js. -->
+        <form class="waitlist" id="waitlist-form" action="https://example.com/REPLACE-WITH-YOUR-FORM-ADDRESS" method="post" novalidate>
+          <label for="email">Email address</label>
+          <div class="waitlist__row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+                   placeholder="you@example.com" required aria-describedby="email-error email-help">
+            <button class="button" type="submit">Notify me at launch</button>
+          </div>
+          <!-- Hidden from people; bots that fill it in are ignored. -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error" id="email-error" role="alert" hidden></p>
+          <p class="fine-print" id="email-help">One email at launch. No spam, unsubscribe anytime.
+            See the <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+
+        <div class="form-success" id="waitlist-success" role="status" tabindex="-1" hidden>
+          <p class="form-success__title">You’re on the list! 🎉</p>
+          <p>We’ll email you once, when Filewise launches.</p>
+          <p class="fine-print" id="demo-note" hidden>Demo mode: no email was sent. Connect your
+            email tool in <code>script.js</code> to collect signups.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ. <details> works without JavaScript. -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <h2 id="faq-title" class="section__title">Questions</h2>
+        <details>
+          <summary>Does Filewise delete my files?</summary>
+          <p>No. Filewise never deletes anything permanently. When you clean up, files are moved to
+            the macOS Trash, and Undo puts them back where they were, even after you restart
+            the app.</p>
+        </details>
+        <details>
+          <summary>Does it upload my files or collect data?</summary>
+          <p>No. Everything happens on your Mac, including reading the text in screenshots.
+            Filewise works without an internet connection, has no account, and collects no data.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it work on?</summary>
+          <p>Macs running macOS 14 (Sonoma) or later, with Apple silicon or Intel processors.</p>
+        </details>
+        <details>
+          <summary>When does it launch, and how much will it cost?</summary>
+          <p>Filewise is coming to the Mac App Store soon. Join the waitlist and we’ll email you on
+            launch day. It costs $5.99 once, after a 7-day free trial, with no subscription.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Filewise</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <!-- TODO: replace with your support email address (also in support.html and privacy.html). -->
+        <a href="mailto:support@example.com">support@example.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
