@@ -17,9 +17,9 @@ ffmpeg -v error -y -framerate 30 -i .build/frames/f%05d.png -c:v libx264 -preset
        -pix_fmt yuv420p -movflags +faststart .build/filewise-promo.mp4
 .build/sfx .build/cues.json .build/sfx.wav
 
-# The music starts 0.6 s in, so its beats line up with the cuts (see B() in index.html).
+# The music starts 0.12 s in, so its beats line up with the cuts (see B() in index.html).
 ffmpeg -v error -y -i .build/filewise-promo.mp4 -i "$music" -i .build/sfx.wav -filter_complex "
-  [1:a]adelay=600|600,atrim=0:28.5,asetpts=N/SR/TB,afade=t=in:st=0.6:d=0.4,afade=t=out:st=25.8:d=2.7,volume=0.75,aresample=48000[m];
+  [1:a]adelay=120|120,atrim=0:28.5,asetpts=N/SR/TB,afade=t=in:st=0.12:d=0.4,afade=t=out:st=25.8:d=2.7,volume=0.75,aresample=48000[m];
   [2:a]aresample=48000,volume=2.2[s];
   [m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart .build/filewise-promo-music.mp4

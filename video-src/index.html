@@ -7,7 +7,7 @@
   The Filewise promo video, as one animated page (1920×1080, 28.5 s).
   Everything on screen is set by render(t) from the time t in seconds, so the same t always
   gives the same picture. render.swift calls render(t) for every frame; ffmpeg joins them.
-  Cuts and pops land on the music's beat (125 BPM, see B()). CUES lists every sound effect
+  Cuts and pops land on the music's beat (126.15 BPM, see B()). CUES lists every sound effect
   with its time; sfx.swift turns that list into the sound-effects track.
   Open this file in a browser to watch it live (it loops, silently). ?t=12.5 freezes a moment.
 -->
@@ -152,8 +152,9 @@
 
 <script>
 const DURATION = 28.5;
-// The music starts 0.6 s in; its beats then fall at 0.83 s + n × 0.48 s (125 BPM).
-const B = n => 0.83 + 0.48 * n;
+// The music starts 0.12 s in; measured with beats.py (126.15 BPM, first beat 0.384 s into the song),
+// its beats then fall at 0.98 s + n × 0.4756 s, and its energy lift (song beat 33) is B(32).
+const B = n => 0.98 + 0.4756 * n;
 
 // ---------- Helpers ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

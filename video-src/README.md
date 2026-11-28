@@ -19,7 +19,7 @@ license), and mixes them with the music into `.build/filewise-promo-music.mp4`.
 ## Music
 
 "Minimal Tech" by Paul Yudin, from Pixabay (`paulyudin-minimal-tech-151890.mp3`, kept in
-Downloads, not in this repo). It runs at 125 BPM. Starting it 0.6 s in puts its beats at
-`B(n) = 0.83 + 0.48 n` seconds, which is the grid every cut and pop in `index.html` uses,
+Downloads, not in this repo). It runs at 126.15 BPM (measured with the promo-video skill's beats.py). Starting it 0.12 s in
+puts its beats at `B(n) = 0.98 + 0.4756 n` seconds, which is the grid every cut and pop in `index.html` uses,
 and its first energy lift on the Clean Up scene (`B(32)`). The mix is set to -14 LUFS for
 social apps. The website uses the silent version (browsers autoplay only muted video).
