@@ -94,7 +94,7 @@ once it's available. Update the `og:` addresses to the new domain.
 
 ## Before you share the link
 
-- [ ] Replace every `support@example.com` with your support email (index, privacy, support).
+- [x] Support email: filewise.support@gmail.com (index, privacy, support, script.js).
 - [ ] Connect the email tool in `script.js` and the form `action` in `index.html`.
 - [ ] Set the real site address in the `og:image` and `og:url` tags.
 - [ ] Confirm the early supporter offer ($3.99 launch week) or change it in `index.html`.

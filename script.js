@@ -114,7 +114,7 @@ const DEMO_MODE = WAITLIST.endpoint.includes("REPLACE-WITH-YOUR-FORM-ADDRESS");
       }
     } catch (err) {
       console.error(err);
-      showError("Sorry, that didn’t work. Please try again, or email support@example.com.");
+      showError("Sorry, that didn’t work. Please try again, or email filewise.support@gmail.com.");
     } finally {
       button.disabled = false;
       button.textContent = originalLabel;
