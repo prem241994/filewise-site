@@ -17,8 +17,8 @@
  * ─────────────────────────────────────────────────────────────────────────
  */
 const WAITLIST = {
-  endpoint: "https://example.com/REPLACE-WITH-YOUR-FORM-ADDRESS",
-  emailField: "email",
+  endpoint: "https://app.kit.com/forms/10254238/subscriptions",   // Kit form "Filewise waitlist"
+  emailField: "email_address",
   mode: "cors",
 };
 
