@@ -70,7 +70,7 @@
           </p>
           <div class="hero__actions">
             <a class="button button--large" href="#waitlist">Notify me at launch</a>
-            <a class="button button--ghost button--large" href="#features">See how it works</a>
+            <a class="button button--ghost button--large" href="#video">See how it works</a>
           </div>
           <p class="fine-print">macOS 14 or later · $5.99 once · 7-day free trial</p>
         </div>
@@ -101,6 +101,22 @@
         <p><svg class="icon"><use href="#i-user-off"/></svg> No account</p>
         <p><svg class="icon"><use href="#i-lock"/></svg> No data collected</p>
         <p><svg class="icon"><use href="#i-undo"/></svg> Undo for everything</p>
+      </div>
+    </section>
+
+    <!-- The 28-second promo video. Muted (browsers only autoplay silent video), it plays only
+         while on screen and never on its own for people who ask their Mac to reduce motion
+         (script.js). Controls let anyone pause it. -->
+    <section class="section section--video" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <p class="kicker">See it in action</p>
+        <h2 id="video-title" class="section__title">Filewise in 28 seconds</h2>
+        <div class="promo-video">
+          <video src="assets/filewise-promo.mp4" poster="assets/filewise-promo-poster.jpg"
+                 width="1600" height="900" muted loop playsinline controls preload="metadata"
+                 data-autoplay-in-view
+                 aria-label="A 28-second video: searching in plain English, finding words inside a screenshot, cleaning up files, and bringing them back with Undo."></video>
+        </div>
       </div>
     </section>
 

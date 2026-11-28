@@ -351,3 +351,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .chip { animation: none; }
   .button { transition: none; }
 }
+
+/* ---------- Promo video ---------- */
+.section--video { padding-bottom: 24px; }
+.promo-video { max-width: 1040px; margin: 40px auto 0; border-radius: var(--radius); overflow: hidden;
+               box-shadow: var(--shadow); background: #f7f6ff; }
+.promo-video video { display: block; width: 100%; height: auto; }

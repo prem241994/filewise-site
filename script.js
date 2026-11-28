@@ -121,3 +121,28 @@ const DEMO_MODE = WAITLIST.endpoint.includes("REPLACE-WITH-YOUR-FORM-ADDRESS");
     }
   });
 })();
+
+// ---------- Promo video ----------
+// Plays (muted) only while it is on screen, to save battery and data, and not at all on its
+// own when the visitor has asked for reduced motion; the controls still let them play it.
+(function () {
+  const video = document.querySelector('video[data-autoplay-in-view]');
+  if (!video) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  let pausedByVisitor = false;
+  video.addEventListener('pause', () => { if (!video.dataset.autoPaused) pausedByVisitor = true; delete video.dataset.autoPaused; });
+  video.addEventListener('play', () => { pausedByVisitor = false; });
+  new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      // isIntersecting is true even for a sliver, so go by how much of the video shows.
+      const visible = entry.intersectionRatio >= 0.4;
+      if (visible && !pausedByVisitor) {
+        video.play().catch(() => {});
+      } else if (!visible && !video.paused) {
+        video.dataset.autoPaused = '1';
+        video.pause();
+      }
+    }
+  }, { threshold: 0.4 }).observe(video);
+})();
