@@ -128,6 +128,26 @@ const DEMO_MODE = WAITLIST.endpoint.includes("REPLACE-WITH-YOUR-FORM-ADDRESS");
 (function () {
   const video = document.querySelector('video[data-autoplay-in-view]');
   if (!video) return;
+
+  // "Sound on": browsers block autoplay with sound, so the visitor turns it on. The first
+  // time, start again from the beginning so the music is heard from its first beat.
+  const toggle = video.parentElement.querySelector('.sound-toggle');
+  if (toggle) {
+    toggle.hidden = false;
+    let heardFromStart = false;
+    const show = () => {
+      toggle.setAttribute('aria-pressed', String(!video.muted));
+      toggle.querySelector('span').textContent = video.muted ? 'Sound on' : 'Sound off';
+    };
+    toggle.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && !heardFromStart) { heardFromStart = true; video.currentTime = 0; }
+      if (!video.muted) video.play().catch(() => {});
+      show();
+    });
+    video.addEventListener('volumechange', show);   // the player's own mute button
+  }
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduce.matches || !('IntersectionObserver' in window)) return;
   let pausedByVisitor = false;
