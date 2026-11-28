@@ -68,6 +68,12 @@ import WebKit
         let renderer = Renderer()
         await renderer.load(page)
 
+        // "cues" writes the sound-effect list (CUES in index.html) as JSON, for sfx.swift.
+        if args.count > 2, args[2] == "cues" {
+            let json = (try? await renderer.web.evaluateJavaScript("JSON.stringify({duration: DURATION, cues: CUES})")) as? String ?? "{}"
+            try? json.write(to: out.appendingPathComponent("cues.json"), atomically: true, encoding: .utf8)
+            return
+        }
         if args.count > 2, args[2] == "stills" {
             for value in args.dropFirst(3) {
                 guard let t = Double(value) else { continue }
