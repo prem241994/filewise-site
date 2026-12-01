@@ -78,7 +78,7 @@ Inspector → Console) to see why.
    **Save**.
 4. After a minute or two, the page shows your address, like
    `https://YOUR-USERNAME.github.io/filewise-site/`. Open it and check everything.
-5. [done] `og:image` and `og:url` in `index.html` point to https://prem241994.github.io/filewise-site/ (update if you move to a domain)
+5. [done] Custom domain filewisemac.com (Cloudflare Registrar, DNS only, A records to GitHub Pages, www CNAME); `CNAME` file in the repo; `og:image` and `og:url` point to https://filewisemac.com/
    with that address, then commit and push again:
    ```sh
    git commit -am "Set the site address" && git push
