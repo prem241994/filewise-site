@@ -69,10 +69,11 @@
             Everything goes to the Trash, with Undo.
           </p>
           <div class="hero__actions">
-            <a class="button button--large" href="#waitlist">Notify me at launch</a>
+            <a class="button button--large" href="#waitlist">Get the $3.99 launch price</a>
             <a class="button button--ghost button--large" href="#video">See how it works</a>
           </div>
-          <p class="fine-print">macOS 14 or later · $5.99 once · 7-day free trial</p>
+          <p class="hero__offer"><span class="save-badge">Save 33%</span> Early supporter price: <s>$5.99</s> <strong>$3.99</strong> during launch week</p>
+          <p class="fine-print"><span class="nowrap">macOS 14 or later</span> · <span class="nowrap">$5.99 once after launch week</span> · <span class="nowrap">7-day free trial</span></p>
         </div>
 
         <div class="hero__visual">
@@ -237,10 +238,11 @@
           <!-- Confirmed 28 Nov 2026. It must match the launch-week price set in App Store Connect. -->
           <div class="price-card__offer">
             <p class="offer__label">Early supporter offer</p>
-            <p class="offer__price"><span>$3.99</span> launch week</p>
-            <p>Join the waitlist and we’ll email you the moment Filewise launches, at the early
-              supporter price.</p>
-            <a class="button button--light" href="#waitlist">Join the waitlist</a>
+            <p class="offer__price"><s>$5.99</s> <span>$3.99</span> <em class="nowrap offer__when">launch week</em></p>
+            <p class="offer__badge"><span class="save-badge save-badge--light">Save 33%</span></p>
+            <p>The launch price lasts the first 7 days on the App Store. Join the waitlist and we’ll
+              email you the moment it starts.</p>
+            <a class="button button--light" href="#waitlist">Get the $3.99 launch price</a>
           </div>
         </div>
       </div>
@@ -251,7 +253,7 @@
       <div class="container container--narrow">
         <img class="cta__icon" src="assets/icon.png" alt="" width="72" height="72">
         <h2 id="waitlist-title">Be the first to know</h2>
-        <p class="cta__intro">Get one email when Filewise launches, with the early supporter price.</p>
+        <p class="cta__intro">Filewise is <s>$5.99</s> <strong>$3.99</strong> for its first week on the App Store. Get one email the moment it starts.</p>
 
         <!-- `action` is used only if JavaScript is off; script.js normally sends the form. It matches WAITLIST.endpoint in script.js. -->
         <form class="waitlist" id="waitlist-form" action="https://app.kit.com/forms/10254238/subscriptions" method="post" novalidate>
@@ -259,7 +261,7 @@
           <div class="waitlist__row">
             <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email"
                    placeholder="you@example.com" required aria-describedby="email-error email-help">
-            <button class="button button--light" type="submit">Notify me at launch</button>
+            <button class="button button--light" type="submit">Get the $3.99 launch price</button>
           </div>
           <!-- Hidden from people; bots that fill it in are ignored. -->
           <div class="hp" aria-hidden="true">
@@ -303,7 +305,8 @@
         <details>
           <summary>When does it launch, and how much will it cost?</summary>
           <p>Filewise is coming to the Mac App Store soon. Join the waitlist and we’ll email you on
-            launch day. It costs $5.99 once, after a 7-day free trial, with no subscription.</p>
+            launch day. It costs $5.99 once, after a 7-day free trial, with no subscription. During
+            launch week it’s $3.99.</p>
         </details>
       </div>
     </section>

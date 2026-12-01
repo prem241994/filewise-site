@@ -369,3 +369,18 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .sound-toggle[aria-pressed="false"] .sound-toggle__waves,
 .sound-toggle[aria-pressed="true"] .sound-toggle__x { display: none; }
 .sound-toggle[hidden] { display: none; }
+
+/* Early supporter offer: saving badge and hero line. */
+.save-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--orange); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.save-badge--light { background: #fff; color: var(--indigo-deep); }
+.hero__offer { margin: 20px 0 0; font-size: 16px; }
+.hero__offer s, .cta__intro s { opacity: 0.6; }
+.hero__offer .save-badge { margin-right: 6px; }
+.offer__price s { font-size: 22px; opacity: 0.6; margin-right: 4px; }
+.price-card__offer .offer__badge { margin: -4px 0 4px; }
+.nowrap { white-space: nowrap; }
+.offer__when { font-style: normal; display: inline-block; }
