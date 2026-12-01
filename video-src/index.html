@@ -276,13 +276,13 @@ function renderSlams(t) {
 
 // ---------- Headlines that appear from a blur at the top of window scenes ----------
 const HEADS = [
-  { a: B(13), b: B(19), lines: ['Just *ask.*'] },
+  { a: B(13), b: B(19), lines: ['Describe *it.*'] },
   { a: B(21), b: B(28), lines: ['Every word, *found.*'] },
   { a: B(28), b: B(32), lines: ['Search what\'s *inside.*'] },
   { a: B(32), b: B(36), lines: ['Clutter, *sorted.*'] },
   { a: B(36), b: B(40), lines: ['Moved to *Trash.*'] },
   { a: B(40), b: B(44), lines: ['Still *yours.*'] },
-  { a: B(51), b: 99, lines: ['Find any file. *Clear the clutter.*'], cy: 735, size: 48, weight: 700 },
+  { a: B(51), b: 99, lines: ['Describe it. Find it. *Tidy up, with Undo.*'], cy: 735, size: 48, weight: 700 },
   { a: B(52), b: 99, lines: ['$5.99 once · Coming soon to the Mac App Store'], cy: 812, size: 28, weight: 500, color: '#5c5b70', stagger: 0.03 },
 ];
 for (const block of HEADS) {
@@ -323,7 +323,7 @@ function renderHeads(t) {
 // ---------- The app window ----------
 const SCREENS = [[0, 'home'], [B(16.5), 'search'], [B(28), 'text'], [B(32), 'clean'], [B(39), 'undo'], [B(42.5), 'home']];
 const screenEls = Object.fromEntries([...document.querySelectorAll('[data-screen]')].map(e => [e.dataset.screen, e]));
-const WIN = { left: 370, top: 380, w: 1180, h: 610 }, K = WIN.w / 2880;
+const WIN = { left: 370, top: 380, w: 1180, h: 597 }, K = WIN.w / 2880;
 // The window is on screen in these spans; each starts with a quick zoom-in.
 const WIN_SPANS = [[B(13), B(19)], [B(28), B(44)]];
 const WIN_PUNCH = [B(13), B(28), B(32)];
@@ -384,13 +384,12 @@ SLAMS.push({ words: [['Filewise', 50]], until: 99, y: 615, size: 112 });
 })();
 
 // ---------- Search: type, then results pop out ----------
-const QUERY = 'pdfs from last week', TYPE_A = B(13.5), TYPE_B = B(16);
+const QUERY = 'big videos', TYPE_A = B(13.5), TYPE_B = B(16);
 for (let i = 0; i < QUERY.length; i++) if (QUERY[i] !== ' ') cue(lerp(TYPE_A, TYPE_B, (i + 0.5) / QUERY.length), 'type', 0.5);
 const RESULTS = [
-  { ext: 'PDF', c: '#ef4444', nm: 'Boarding pass SK342.pdf', x: 190, y: 560, beat: 17, r: -6 },
-  { ext: 'PDF', c: '#ef4444', nm: 'Invoice March 2026.pdf', x: 200, y: 830, beat: 17.5, r: 5 },
-  { ext: 'PDF', c: '#ef4444', nm: 'Q3 Report.pdf', x: 1730, y: 560, beat: 18, r: 6 },
-  { ext: 'PDF', c: '#ef4444', nm: 'Q3 Report (1).pdf', x: 1720, y: 830, beat: 18.5, r: -5 },
+  { ext: 'MOV', c: '#3b82f6', nm: 'Goa trip.mov', x: 200, y: 700, beat: 17, r: -6 },
+  { ext: 'MP4', c: '#3b82f6', nm: 'Conference talk.mp4', x: 1730, y: 560, beat: 17.5, r: 6 },
+  { ext: 'MOV', c: '#3b82f6', nm: 'Screen recording.mov', x: 1720, y: 830, beat: 18, r: -5 },
 ];
 RESULTS.forEach(s => { s.el = makeFile(s, true); $('results').appendChild(s.el); cue(B(s.beat), 'pop', 0.8); });
 function renderSearch(t) {
@@ -448,13 +447,13 @@ function renderInvoice(t) {
 // ---------- Text crop out of the window (scene "Search what's inside") ----------
 function setCrop(el, src, x, y, w, h, scale) {
   el.style.backgroundImage = `url(${src})`;
-  el.style.backgroundSize = `${2880 * scale}px ${1488 * scale}px`;
+  el.style.backgroundSize = `${2880 * scale}px ${1458 * scale}px`;
   el.style.backgroundPosition = `${-x * scale}px ${-y * scale}px`;
   el.style.width = w * scale + 'px'; el.style.height = h * scale + 'px';
   el.style.transformOrigin = '0 0';
 }
 const TEXT_CROP = { x: 2330, y: 860, w: 535, h: 340, s: 1.25 };
-const MARK = { x: 30, y: 117, w: 150, h: 30 };
+const MARK = { x: 34, y: 118, w: 152, h: 30 };
 setCrop($('textCrop'), 'assets/01-text.png', TEXT_CROP.x, TEXT_CROP.y, TEXT_CROP.w, TEXT_CROP.h, TEXT_CROP.s);
 cue(B(28.8), 'pop', 0.8);
 cue(B(29.8), 'tick', 0.7);
@@ -470,32 +469,28 @@ function renderTextCrop(t) {
   m.style.opacity = hw > 0 ? 1 : 0;
 }
 
-// ---------- Clean Up: the four cards pop out one after another ----------
-const CARDS = [
-  { x: 505, w: 635, beat: 33 }, { x: 1155, w: 645, beat: 33.5 },
-  { x: 1815, w: 635, beat: 34 }, { x: 2485, w: 310, beat: 34.5 },
-].map(c => {
+// ---------- Tidy Up: the four rows slide out of the list one after another ----------
+const ROW = { x: 512, w: 2276, h: 108, s: 0.62 };
+const CARDS = [{ y: 136, beat: 33 }, { y: 244, beat: 33.5 }, { y: 352, beat: 34 }, { y: 460, beat: 34.5 }].map(c => {
   c.el = document.createElement('div'); c.el.className = 'abs crop'; $('cards').appendChild(c.el);
-  setCrop(c.el, 'assets/03-cleanup.png', c.x, 1145, c.w, 278, 0.62);
+  setCrop(c.el, 'assets/03-cleanup.png', ROW.x, c.y, ROW.w, ROW.h, ROW.s);
+  c.el.style.backgroundColor = '#f6f6f8';
+  c.el.style.borderRadius = '14px';
+  c.el.style.boxShadow = '0 18px 40px -12px rgba(40,30,120,.35), 0 0 0 1px rgba(0,0,0,.06)';
   cue(B(c.beat), 'pop', 0.85);
   return c;
 });
 function renderCards(t) {
-  const on = within(t, B(32), B(36.3));
-  let x = 960 - (CARDS.reduce((s, c) => s + c.w * 0.62, 0) + 3 * 22) / 2;
-  CARDS.forEach(c => {
-    const w = c.w * 0.62, k = spring(seg(t, B(c.beat), B(c.beat) + 0.5)), q = ease(seg(t, B(36), B(36.3)));
+  const on = within(t, B(32), B(36.3)), w = ROW.w * ROW.s, h = ROW.h * ROW.s, gap = 18;
+  const x = 960 - w / 2, top = 640 - (4 * h + 3 * gap) / 2 + 60;
+  CARDS.forEach((c, i) => {
+    const k = spring(seg(t, B(c.beat), B(c.beat) + 0.5)), q = ease(seg(t, B(36), B(36.3)));
     c.el.style.transformOrigin = '50% 50%';
-    c.el.style.transform = `translate(${x}px, ${lerp(880, 760, clamp(k)) - q * 40}px) scale(${Math.max(0, lerp(0.6, 1, k))})`;
+    c.el.style.transform = `translate(${x + (1 - clamp(k)) * 160}px, ${top + i * (h + gap) - q * 40}px) scale(${Math.max(0, lerp(0.85, 1, k))})`;
     c.el.style.opacity = on ? clamp(k * 3) * (1 - q) : 0;
-    c.cx = x; x += w + 22;
   });
-  const l = out(seg(t, B(35), B(35) + 0.35)), q = ease(seg(t, B(36), B(36.3)));
-  const lo = within(t, B(35), B(36.3)) ? l * (1 - q) : 0;
-  $('safeLabel').style.transform = `translate(${CARDS[0].cx}px, ${680 + (1 - l) * 20}px)`;
-  $('safeLabel').style.opacity = lo;
-  $('callLabel').style.transform = `translate(${CARDS[3].cx + CARDS[3].w * 0.62 - $('callLabel').offsetWidth}px, ${680 + (1 - l) * 20}px)`;
-  $('callLabel').style.opacity = lo;
+  $('safeLabel').style.opacity = 0;
+  $('callLabel').style.opacity = 0;
 }
 cue(B(35), 'tick', 0.6);
 
