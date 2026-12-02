@@ -152,7 +152,7 @@
 </div>
 
 <script>
-const DURATION = 30.4;
+const DURATION = 31.4;
 // The music starts 0.12 s in; measured with beats.py (126.15 BPM, first beat 0.384 s into the song),
 // its beats then fall at 0.98 s + n × 0.4756 s, and its energy lift (song beat 33) is B(32).
 const B = n => 0.98 + 0.4756 * n;
@@ -239,9 +239,9 @@ const SLAMS = [
   { words: [['Filewise', 9]], until: 11, y: 800, size: 130 },
   { words: [['Lost', 11], ['something?', 11.5]], until: 13, y: 540, size: 170, layer: 'indigo' },
   { words: [['It', 19], ['reads', 19.33], ['screenshots.', 19.66]], until: 21, y: 540, size: 150, layer: 'indigo' },
-  { words: [['No account.', 48]], until: 52, y: 380, size: 120, layer: 'indigo' },
-  { words: [['No tracking.', 49]], until: 52, y: 540, size: 120, layer: 'indigo' },
-  { words: [['Works offline.', 50]], until: 52, y: 700, size: 120, layer: 'indigo' },
+  { words: [['No account.', 50]], until: 54, y: 380, size: 120, layer: 'indigo' },
+  { words: [['No tracking.', 51]], until: 54, y: 540, size: 120, layer: 'indigo' },
+  { words: [['Works offline.', 52]], until: 54, y: 700, size: 120, layer: 'indigo' },
 ];
 for (const s of SLAMS) {
   const el = document.createElement('div');
@@ -283,9 +283,9 @@ const HEADS = [
   { a: B(32), b: B(36), lines: ['Clutter, *sorted.*'] },
   { a: B(36), b: B(40), lines: ['Moved to *Trash.*'] },
   { a: B(40), b: B(44), lines: ['Still *yours.*'] },
-  { a: B(44), b: B(48), lines: ['See where space *goes.*'] },
-  { a: B(55), b: 99, lines: ['Describe it. Find it. *Tidy up, with Undo.*'], cy: 735, size: 48, weight: 700 },
-  { a: B(56), b: 99, lines: ['$5.99 once · Coming soon to the Mac App Store'], cy: 812, size: 28, weight: 500, color: '#5c5b70', stagger: 0.03 },
+  { a: B(44), b: B(50), lines: ['See where space *goes.*'] },
+  { a: B(57), b: 99, lines: ['Describe it. Find it. *Tidy up, with Undo.*'], cy: 735, size: 48, weight: 700 },
+  { a: B(58), b: 99, lines: ['$5.99 once · Coming soon to the Mac App Store'], cy: 812, size: 28, weight: 500, color: '#5c5b70', stagger: 0.03 },
 ];
 for (const block of HEADS) {
   const size = block.size ?? 80, el = document.createElement('div');
@@ -323,11 +323,11 @@ function renderHeads(t) {
 }
 
 // ---------- The app window ----------
-const SCREENS = [[0, 'home'], [B(16.5), 'search'], [B(28), 'text'], [B(32), 'clean'], [B(39), 'undo'], [B(42.5), 'home'], [B(46.3), 'videos']];
+const SCREENS = [[0, 'home'], [B(16.5), 'search'], [B(28), 'text'], [B(32), 'clean'], [B(39), 'undo'], [B(42.5), 'home']];
 const screenEls = Object.fromEntries([...document.querySelectorAll('[data-screen]')].map(e => [e.dataset.screen, e]));
 const WIN = { left: 370, top: 380, w: 1180, h: 597 }, K = WIN.w / 2880;
 // The window is on screen in these spans; each starts with a quick zoom-in.
-const WIN_SPANS = [[B(13), B(19)], [B(28), B(48)]];
+const WIN_SPANS = [[B(13), B(19)], [B(28), B(45.5)]];
 const WIN_PUNCH = [B(13), B(28), B(32), B(44)];
 function windowShift(t) { return -250 * (ease(seg(t, B(28), B(28.8))) - ease(seg(t, B(31.3), B(32)))); }
 cue(B(13) - 0.1, 'whoosh', 0.6);
@@ -356,8 +356,8 @@ function renderWindow(t) {
 
 // ---------- The icon, its glow, and the shock ring (start and end) ----------
 cue(B(8), 'ting', 1.0);
-cue(B(52) - 0.2, 'whoosh', 0.7);
-cue(B(53), 'ting', 1.0);
+cue(B(54) - 0.2, 'whoosh', 0.7);
+cue(B(55), 'ting', 1.0);
 function renderIcon(t) {
   const icon = $('icon'), glow = $('glow'), ring = $('ring');
   if (t < B(11)) {                     // opening: the swarm becomes the icon
@@ -366,23 +366,23 @@ function renderIcon(t) {
     place(glow, 960, 470, 0.6 + 0.4 * out(seg(t, B(8), B(9))), 0, clamp(seg(t, B(8), B(8.5))));
     const r = seg(t, B(8), B(8) + 0.7);
     place(ring, 960, 470, 0.6 + r * 2.4, 0, r > 0 && r < 1 ? (1 - r) : 0);
-  } else if (t >= B(52)) {             // end card: the icon drops in
-    const p = spring(seg(t, B(52), B(53)));
-    place(icon, 960, lerp(-220, 405, p), 1, 0, clamp(seg(t, B(52), B(52) + 0.15)));
-    place(glow, 960, 405, 0.7 + 0.3 * out(seg(t, B(53), B(54))) + Math.sin(t * 2) * 0.02, 0, clamp(seg(t, B(53), B(53.5))));
-    const r = seg(t, B(53), B(53) + 0.7);
+  } else if (t >= B(54)) {             // end card: the icon drops in
+    const p = spring(seg(t, B(54), B(55)));
+    place(icon, 960, lerp(-220, 405, p), 1, 0, clamp(seg(t, B(54), B(54) + 0.15)));
+    place(glow, 960, 405, 0.7 + 0.3 * out(seg(t, B(55), B(56))) + Math.sin(t * 2) * 0.02, 0, clamp(seg(t, B(55), B(55.5))));
+    const r = seg(t, B(55), B(55) + 0.7);
     place(ring, 960, 405, 0.6 + r * 2.4, 0, r > 0 && r < 1 ? (1 - r) : 0);
   } else {
     icon.style.opacity = 0; glow.style.opacity = 0; ring.style.opacity = 0;
   }
 }
 // The end card's name.
-SLAMS.push({ words: [['Filewise', 54]], until: 99, y: 615, size: 112 });
+SLAMS.push({ words: [['Filewise', 56]], until: 99, y: 615, size: 112 });
 (() => {
   const s = SLAMS[SLAMS.length - 1], el = document.createElement('div');
   el.className = 'slam'; el.style.fontSize = s.size + 'px'; el.style.top = (s.y - s.size * 0.55) + 'px';
   const span = document.createElement('span'); span.textContent = 'Filewise'; span.style.display = 'inline-block';
-  el.appendChild(span); $('slams').appendChild(el); s.spans = [span]; cue(B(54), 'tick', 0.9);
+  el.appendChild(span); $('slams').appendChild(el); s.spans = [span]; cue(B(56), 'tick', 0.9);
 })();
 
 // ---------- Search: type, then results pop out ----------
@@ -546,36 +546,66 @@ function renderTrash(t) {
         seg(t, B(40) - 0.1, B(40)) * (1 - seg(t, B(41.5), B(42))));
 }
 
-// ---------- Explore: the space card pops out, the cursor opens Videos ----------
-const EX = { x: 505, y: 515, w: 1200, h: 440, s: 1.0 };
+// ---------- Explore: click a kind in the space card, its list opens beside it ----------
+const EX = { x: 505, y: 515, w: 1200, h: 440, s: 0.72, left: 70, top: 455 };
 const exCrop = document.createElement('div'); exCrop.className = 'abs crop'; $('cards').appendChild(exCrop);
 setCrop(exCrop, 'assets/06-home.png', EX.x, EX.y, EX.w, EX.h, EX.s);
-Object.assign(exCrop.style, { backgroundColor: '#f6f6f8', borderRadius: '18px',
-  boxShadow: '0 24px 50px -14px rgba(40,30,120,.35), 0 0 0 1px rgba(0,0,0,.06)' });
+const CARD_STYLE = { backgroundColor: '#f6f6f8', borderRadius: '18px',
+  boxShadow: '0 24px 50px -14px rgba(40,30,120,.35), 0 0 0 1px rgba(0,0,0,.06)' };
+Object.assign(exCrop.style, CARD_STYLE);
 const exHi = document.createElement('div'); exCrop.appendChild(exHi);
-Object.assign(exHi.style, { position: 'absolute', left: 445 * EX.s + 'px', top: 92 * EX.s + 'px', width: 725 * EX.s + 'px',
-  height: 48 * EX.s + 'px', borderRadius: '10px', background: 'rgba(59,130,246,.16)', boxShadow: 'inset 0 0 0 2px rgba(59,130,246,.45)' });
-const EX_IN = B(44.5), EX_CLICK = B(45.75), EX_OUT = B(46.25);
+Object.assign(exHi.style, { position: 'absolute', left: 445 * EX.s + 'px', width: 725 * EX.s + 'px', height: 48 * EX.s + 'px',
+  borderRadius: '8px', background: 'rgba(59,130,246,.16)', boxShadow: 'inset 0 0 0 2px rgba(59,130,246,.5)' });
+// Each click: the row's centre in the card (crop pixels), the list it opens, and the beat.
+const PANEL = { x: 440, y: 110, w: 1600, h: 590, s: 0.5, left: 1000, top: 455 };
+const PICKS = [{ row: 116, src: 'assets/07-videos.png', beat: 45.25 },
+               { row: 172, src: 'assets/08-archives.png', beat: 46.5 },
+               { row: 284, src: 'assets/09-images.png', beat: 47.75 }];
+PICKS.forEach(k => {
+  k.el = document.createElement('div'); k.el.className = 'abs crop'; $('cards').appendChild(k.el);
+  setCrop(k.el, k.src, PANEL.x, PANEL.y, PANEL.w, PANEL.h, PANEL.s);
+  Object.assign(k.el.style, CARD_STYLE, { backgroundColor: '#fff' });
+  k.el.style.transformOrigin = '0 50%';
+  cue(B(k.beat), 'click', 1.0);
+  cue(B(k.beat) + 0.08, 'pop', 0.7);
+});
+const EX_IN = B(44.4), EX_OUT = B(49.3);
 cue(EX_IN, 'pop', 0.8);
-cue(EX_CLICK, 'click', 1.0);
-cue(B(46.3), 'ting2', 0.7);
+cue(EX_OUT, 'whoosh', 0.5);
+const rowPoint = row => [EX.left + 560 * EX.s, EX.top + row * EX.s];
 function renderExplore(t) {
-  const on = within(t, B(44), B(47));
-  const x0 = WIN.left + EX.x * K, y0 = WIN.top + EX.y * K, s0 = K / EX.s;
-  const p = spring(seg(t, EX_IN, EX_IN + 0.6)), q = ease(seg(t, EX_OUT, EX_OUT + 0.45));
-  const k = clamp(p) * (1 - q);
-  exCrop.style.transform = `translate(${lerp(x0, 360, k)}px, ${lerp(y0, 432, k)}px) scale(${lerp(s0, 1, Math.max(0, p) * (1 - q))})`;
-  exCrop.style.opacity = on ? clamp(seg(t, EX_IN - 0.05, EX_IN + 0.1)) * (1 - seg(t, EX_OUT + 0.25, EX_OUT + 0.45)) : 0;
-  exHi.style.opacity = t >= EX_CLICK ? 1 : 0;
-  if (within(t, B(44.8), B(47))) {
-    const m = ease(seg(t, B(45), B(45.6))), press = seg(t, EX_CLICK, EX_CLICK + 0.25);
-    place($('cursor'), lerp(1340, 905, m) + 10, lerp(840, 548, m) + 12, 1 - Math.sin(Math.PI * press) * 0.15, 0,
+  const on = within(t, B(44), B(50));
+  const p = spring(seg(t, EX_IN, EX_IN + 0.6)), q = ease(seg(t, EX_OUT, EX_OUT + 0.4));
+  // The window fades as the card lifts out of it.
+  if (within(t, B(44), B(50))) $('win').style.opacity = 1 - seg(t, EX_IN, EX_IN + 0.5);
+  const x0 = WIN.left + EX.x * K, y0 = WIN.top + EX.y * K, s0 = K / EX.s, k = clamp(p);
+  exCrop.style.transform = `translate(${lerp(x0, EX.left, k)}px, ${lerp(y0, EX.top, k) - q * 40}px) scale(${lerp(s0, 1, Math.max(0, p))})`;
+  exCrop.style.opacity = on ? clamp(seg(t, EX_IN - 0.05, EX_IN + 0.1)) * (1 - q) : 0;
+  // The highlight sits on the row last clicked.
+  const last = PICKS.filter(k => t >= B(k.beat)).pop();
+  exHi.style.opacity = last ? 1 : 0;
+  if (last) exHi.style.top = (last.row - 24) * EX.s + 'px';
+  PICKS.forEach((k, i) => {
+    const a = B(k.beat), next = PICKS[i + 1], gone = next ? seg(t, B(next.beat), B(next.beat) + 0.2) : q;
+    const pk = spring(seg(t, a, a + 0.5));
+    k.el.style.transform = `translate(${PANEL.left + (1 - clamp(pk)) * 60}px, ${PANEL.top - q * 40}px) scale(${Math.max(0, lerp(0.9, 1, pk))})`;
+    k.el.style.opacity = on && t >= a ? clamp(pk * 3) * (1 - gone) : 0;
+  });
+  // The cursor visits each row in turn and clicks it.
+  if (within(t, B(44.8), B(50))) {
+    let [x, y] = [1100, 950];
+    PICKS.forEach((k, i) => {
+      const a = B(k.beat), m = ease(seg(t, a - 0.45, a - 0.08)), [tx, ty] = rowPoint(k.row);
+      if (t >= a - 0.45) { x = lerp(x, tx, m); y = lerp(y, ty, m); }
+    });
+    const press = PICKS.map(k => seg(t, B(k.beat), B(k.beat) + 0.22)).find(v => v > 0 && v < 1) ?? 0;
+    place($('cursor'), x + 10, y + 12, 1 - Math.sin(Math.PI * press) * 0.15, 0,
           seg(t, B(44.8), B(45)) * (1 - seg(t, EX_OUT, EX_OUT + 0.3)));
   }
 }
 
 // ---------- Full-screen indigo cards (hard cuts on the beat) ----------
-const INDIGO = [[B(11), B(13)], [B(19), B(21)], [B(48), B(52)]];
+const INDIGO = [[B(11), B(13)], [B(19), B(21)], [B(50), B(54)]];
 INDIGO.forEach(([a]) => cue(a, 'impact', 0.9));
 function renderIndigo(t) {
   const span = INDIGO.find(([a, b]) => within(t, a, b));
